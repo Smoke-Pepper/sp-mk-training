@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S&P Training Plans – Milton Keynes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pepper:#C8410B;--pepper-dk:#8f2e07;--pepper-lt:#f0623a;
+  --char:#0f0f0f;--char2:#161616;--card:#1c1c1c;--card2:#212121;
+  --smoke:#333;--mid:#555;--ash:#888;--dim:#bbb;--white:#fff;
+  --green:#217a47;--green-lt:rgba(33,122,71,.13);
+  --amber:#b87010;--amber-lt:rgba(184,112,16,.13);
+  --blue:#2b6cb0;--blue-lt:rgba(43,108,176,.13);
+  --purple:#6b3fa0;--purple-lt:rgba(107,63,160,.13);
+  --teal:#1a7a6e;--teal-lt:rgba(26,122,110,.13);
+  --gold:#8a6a00;--gold-lt:rgba(138,106,0,.13);
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--char);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+.topbar{background:var(--char2);border-bottom:1px solid var(--border);height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:300}
+.logo{font-family:'Bebas Neue',cursive;font-size:19px;letter-spacing:3px}.logo span{color:var(--pepper)}
+.store-tag{font-size:10px;color:var(--ash);letter-spacing:2px;text-transform:uppercase}
+.prog-pill{background:var(--pepper);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:20px;font-family:'DM Sans',sans-serif}
+
+/* STAFF NAV */
+.staff-nav{display:flex;gap:4px;padding:10px 16px;overflow-x:auto;background:var(--char2);border-bottom:1px solid var(--border);position:sticky;top:50px;z-index:299;scrollbar-width:none}
+.staff-nav::-webkit-scrollbar{display:none}
+.snbtn{flex-shrink:0;border:1px solid var(--border2);background:transparent;color:var(--ash);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;padding:5px 12px;border-radius:2px;cursor:pointer;white-space:nowrap;transition:all .15s;letter-spacing:.3px}
+.snbtn:hover{border-color:var(--dim);color:var(--white)}
+.snbtn.active{color:#fff;border-color:transparent}
+.snbtn.foh.active{background:var(--blue)}
+.snbtn.fra.active{background:var(--purple)}
+.snbtn.sup.active{background:var(--teal)}
+.snbtn.boh.active{background:var(--pepper)}
+.snbtn.master.active{background:var(--gold)}
+
+/* HERO */
+.hero{padding:20px 16px 18px;border-bottom:1px solid var(--border)}
+.hero-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.role-badge{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border-radius:2px}
+.role-badge.foh{background:var(--blue);color:#fff}
+.role-badge.fra{background:var(--purple);color:#fff}
+.role-badge.sup{background:var(--teal);color:#fff}
+.role-badge.boh{background:var(--pepper);color:#fff}
+.role-badge.master{background:var(--gold);color:#fff}
+.hero-name{font-family:'Bebas Neue',cursive;font-size:clamp(28px,7vw,42px);line-height:1;margin-bottom:4px}
+.hero-desc{font-size:12px;color:var(--ash);line-height:1.6}
+.hero-stations{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.hs{background:var(--card);border:1px solid var(--border2);border-radius:2px;font-size:10px;font-weight:600;color:var(--dim);padding:3px 9px;letter-spacing:.5px;text-transform:uppercase}
+
+/* MAIN */
+.main{padding:14px 16px 80px;max-width:820px;margin:0 auto}
+.staff-page{display:none}.staff-page.active{display:block}
+
+/* SECTION TITLE */
+.section-title{font-family:'Bebas Neue',cursive;font-size:20px;letter-spacing:1px;color:var(--white);margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border2)}
+.section-pill{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:2px;font-family:'DM Sans',sans-serif}
+
+/* CRITERIA CARDS */
+.criteria-block{background:var(--card);border:1px solid var(--border);border-radius:4px;margin-bottom:8px;overflow:hidden}
+.cb-header{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;cursor:pointer;user-select:none;gap:8px;transition:background .15s}
+.cb-header:hover{background:var(--card2)}
+.cb-header-left{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.cb-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.cb-title{font-size:12.5px;font-weight:600;color:var(--white);flex:1}
+.cb-score{font-family:'Bebas Neue',cursive;font-size:18px;color:var(--pepper);flex-shrink:0}
+.cb-chev{color:var(--ash);font-size:9px;transition:transform .2s;flex-shrink:0}
+.criteria-block.open .cb-chev{transform:rotate(180deg)}
+.cb-body{display:none;border-top:1px solid var(--border);padding:12px 13px}
+.criteria-block.open .cb-body{display:block}
+
+/* CRITERIA ROWS */
+.cr-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.cr-item{background:var(--char2);border:1px solid var(--border);border-radius:3px;padding:9px 11px}
+.cr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cr-name{font-size:12px;font-weight:500;color:var(--dim);flex:1}
+.cr-score-wrap{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.cr-score-btn{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--smoke);background:transparent;color:var(--ash);font-size:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'DM Sans',sans-serif}
+.cr-score-btn:hover{border-color:var(--pepper);color:var(--pepper)}
+.cr-score-display{font-family:'Bebas Neue',cursive;font-size:20px;color:var(--white);min-width:26px;text-align:center;cursor:pointer;border-bottom:1px solid var(--smoke);line-height:1.2}
+.cr-score-display:hover{border-color:var(--pepper);color:var(--pepper)}
+.cr-bar-outer{height:3px;background:var(--smoke);border-radius:2px;overflow:hidden}
+.cr-bar-inner{height:3px;background:var(--green);border-radius:2px;transition:width .2s,background .2s}
+.cr-note{width:100%;background:transparent;border:none;border-bottom:1px solid var(--smoke);color:var(--ash);font-family:'DM Sans',sans-serif;font-size:11.5px;padding:4px 0;margin-top:6px;outline:none;transition:border-color .15s;resize:none}
+.cr-note:focus{border-color:var(--pepper)}
+.cr-note::placeholder{color:var(--mid)}
+
+/* SIGNOFF LEVEL (for BOH stations) */
+.signoff-row{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.sof-btn{font-size:10px;font-weight:600;letter-spacing:.5px;padding:3px 9px;border-radius:2px;border:1px solid var(--smoke);background:transparent;color:var(--ash);cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.sof-btn.obs.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.sof-btn.ast.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.sof-btn.ind.on{background:var(--green);border-color:var(--green);color:#fff}
+.sof-btn:hover{border-color:var(--dim);color:var(--white)}
+
+/* SUMMARY BAR */
+.summary-bar{background:var(--card2);border:1px solid var(--border2);border-radius:4px;padding:12px 14px;margin-bottom:14px}
+.summary-bar-title{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ash);margin-bottom:8px}
+.summary-sections{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.sum-sec{background:var(--char2);border:1px solid var(--border);border-radius:3px;padding:8px 10px}
+.sum-sec-name{font-size:10px;color:var(--ash);margin-bottom:3px}
+.sum-sec-score{font-family:'Bebas Neue',cursive;font-size:22px;line-height:1;color:var(--white)}
+.sum-sec-bar{height:3px;background:var(--smoke);border-radius:2px;margin-top:4px;overflow:hidden}
+.sum-sec-bar-fill{height:3px;border-radius:2px;background:var(--green);transition:width .3s}
+
+/* DAY ROTA */
+.day-rota{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.dr-row{display:flex;align-items:stretch;border-radius:3px;overflow:hidden;min-height:46px;border:1px solid var(--border)}
+.dr-day{width:52px;flex-shrink:0;background:var(--pepper);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:14px;letter-spacing:1px;color:#fff}
+.dr-body{flex:1;background:var(--card);padding:7px 11px;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.dr-label{font-size:11.5px;font-weight:600;color:var(--white)}
+.dr-detail{font-size:11px;color:var(--ash)}
+
+/* INFO BOX */
+.ibox{border-left:3px solid var(--pepper);background:rgba(200,65,11,.07);border-radius:0 3px 3px 0;padding:9px 12px;margin-bottom:10px;font-size:12px;color:var(--ash);line-height:1.55}
+.ibox strong{color:var(--white)}
+.ibox.green{border-left-color:var(--green);background:var(--green-lt)}
+.ibox.amber{border-left-color:var(--amber);background:var(--amber-lt)}
+.ibox.purple{border-left-color:var(--purple);background:var(--purple-lt)}
+.ibox.blue{border-left-color:var(--blue);background:var(--blue-lt)}
+.ibox.teal{border-left-color:var(--teal);background:var(--teal-lt)}
+
+/* STATION COVERAGE (for franchisees) */
+.station-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-bottom:10px}
+.st-card{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:10px 12px}
+.st-name{font-size:11px;font-weight:700;color:var(--white);margin-bottom:4px}
+.st-days{font-size:10px;color:var(--ash);margin-bottom:6px}
+.st-lev{display:flex;gap:4px}
+.st-lev-btn{font-size:9px;font-weight:700;padding:2px 6px;border-radius:2px;border:1px solid var(--smoke);background:transparent;color:var(--ash);cursor:pointer;transition:all .12s;font-family:'DM Sans',sans-serif;letter-spacing:.5px}
+.st-lev-btn.obs.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.st-lev-btn.ast.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.st-lev-btn.ind.on{background:var(--green);border-color:var(--green);color:#fff}
+
+/* MENU QUALITY TABLE */
+.mq-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px}
+.mq-item{background:var(--char2);border:1px solid var(--border);border-radius:3px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mq-name{font-size:11px;color:var(--dim);flex:1}
+.mq-score-wrap{display:flex;align-items:center;gap:3px}
+.mq-btn{width:18px;height:18px;border-radius:50%;border:1px solid var(--smoke);background:transparent;color:var(--ash);font-size:9px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.mq-btn:hover{border-color:var(--pepper);color:var(--pepper)}
+.mq-val{font-family:'Bebas Neue',cursive;font-size:16px;color:var(--white);min-width:22px;text-align:center}
+
+/* MASTER OVERVIEW */
+.master-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-bottom:14px}
+.mc{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:13px;border-top:3px solid var(--pepper)}
+.mc.foh-c{border-top-color:var(--blue)}
+.mc.fra-c{border-top-color:var(--purple)}
+.mc.sup-c{border-top-color:var(--teal)}
+.mc.boh-c{border-top-color:var(--pepper)}
+.mc-name{font-size:14px;font-weight:700;color:var(--white);margin-bottom:2px}
+.mc-role{font-size:10px;color:var(--ash);margin-bottom:10px}
+.mc-sections{display:flex;flex-direction:column;gap:4px}
+.mc-sec{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mc-sec-name{font-size:10px;color:var(--ash);flex:1}
+.mc-sec-bar{flex:2;height:3px;background:var(--smoke);border-radius:2px;overflow:hidden}
+.mc-sec-fill{height:3px;border-radius:2px;background:var(--green);transition:width .3s}
+.mc-sec-val{font-family:'Bebas Neue',cursive;font-size:13px;color:var(--white);min-width:28px;text-align:right}
+
+/* EDITABLE FIELDS */
+.edit-field{background:transparent;border:none;border-bottom:1px dashed var(--smoke);color:var(--white);font-family:'DM Sans',sans-serif;font-size:12px;padding:2px 0;outline:none;width:100%;transition:border-color .15s}
+.edit-field:focus{border-color:var(--pepper)}
+.edit-field::placeholder{color:var(--mid)}
+.trainer-row{display:flex;align-items:center;gap:8px;background:var(--char2);border:1px solid var(--border);border-radius:3px;padding:7px 11px;margin-bottom:6px}
+.trainer-label{font-size:10px;color:var(--ash);width:90px;flex-shrink:0}
+
+/* PRINT / EXPORT CTA */
+.cta-row{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.cta-btn{border:1px solid var(--border2);background:var(--card);color:var(--dim);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;padding:7px 14px;border-radius:2px;cursor:pointer;transition:all .15s;letter-spacing:.3px}
+.cta-btn:hover{border-color:var(--pepper);color:var(--white)}
+.cta-btn.primary{background:var(--pepper);border-color:var(--pepper);color:#fff}
+.cta-btn.primary:hover{background:var(--pepper-dk)}
+
+@media(max-width:480px){.mq-grid{grid-template-columns:1fr}.master-grid{grid-template-columns:1fr}.summary-sections{grid-template-columns:1fr 1fr}}
+@media print{.topbar,.staff-nav,.cta-row{display:none}.staff-page{display:block!important}.main{padding:0}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">SMOKE <span>&</span> PEPPER</div>
+  <div class="store-tag">Milton Keynes · Training</div>
+  <div class="prog-pill" id="globalProg">Loading…</div>
+</div>
+
+<div class="staff-nav">
+  <button class="snbtn master active" onclick="showStaff('master',this)">📊 Overview</button>
+  <button class="snbtn foh" onclick="showStaff('foh',this)">FOH Trainee</button>
+  <button class="snbtn fra" onclick="showStaff('fra1',this)">Franchisee 1</button>
+  <button class="snbtn fra" onclick="showStaff('fra2',this)">Franchisee 2</button>
+  <button class="snbtn sup" onclick="showStaff('sup',this)">Supervisor BOH</button>
+  <button class="snbtn boh" onclick="showStaff('boh2',this)">BOH 2</button>
+  <button class="snbtn boh" onclick="showStaff('boh3',this)">BOH 3</button>
+  <button class="snbtn boh" onclick="showStaff('boh4',this)">BOH 4</button>
+</div>
+
+<div class="main">
+
+<!-- ═══════ MASTER OVERVIEW ═══════ -->
+<div class="staff-page active" id="page-master">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="role-badge master">Master Plan</span></div>
+    <div class="hero-name">Milton Keynes Training Overview</div>
+    <div class="hero-desc">7 people · 7 days · 10:00–22:00 · All individual plans linked below</div>
+  </div>
+
+  <div class="section-title">Team at a Glance</div>
+  <div class="master-grid" id="masterGrid">
+    <div class="mc foh-c" onclick="showStaff('foh',document.querySelectorAll('.snbtn')[1])" style="cursor:pointer">
+      <div class="mc-name">FOH Trainee</div><div class="mc-role">Front of House — Full FOH Track</div>
+      <div class="mc-sections" id="mc-foh"></div>
+    </div>
+    <div class="mc fra-c" onclick="showStaff('fra1',document.querySelectorAll('.snbtn')[2])" style="cursor:pointer">
+      <div class="mc-name">Franchisee 1</div><div class="mc-role">All Areas — BOH + FOH + Prep</div>
+      <div class="mc-sections" id="mc-fra1"></div>
+    </div>
+    <div class="mc fra-c" onclick="showStaff('fra2',document.querySelectorAll('.snbtn')[3])" style="cursor:pointer">
+      <div class="mc-name">Franchisee 2</div><div class="mc-role">All Areas — BOH + FOH + Prep</div>
+      <div class="mc-sections" id="mc-fra2"></div>
+    </div>
+    <div class="mc sup-c" onclick="showStaff('sup',document.querySelectorAll('.snbtn')[4])" style="cursor:pointer">
+      <div class="mc-name">Supervisor BOH</div><div class="mc-role">BOH Lead + Opening/Closing FOH</div>
+      <div class="mc-sections" id="mc-sup"></div>
+    </div>
+    <div class="mc boh-c" onclick="showStaff('boh2',document.querySelectorAll('.snbtn')[5])" style="cursor:pointer">
+      <div class="mc-name">BOH 2</div><div class="mc-role">Chargrill + Burger Hotplate</div>
+      <div class="mc-sections" id="mc-boh2"></div>
+    </div>
+    <div class="mc boh-c" onclick="showStaff('boh3',document.querySelectorAll('.snbtn')[6])" style="cursor:pointer">
+      <div class="mc-name">BOH 3</div><div class="mc-role">Burger Assembly + Flavour Station</div>
+      <div class="mc-sections" id="mc-boh3"></div>
+    </div>
+    <div class="mc boh-c" onclick="showStaff('boh4',document.querySelectorAll('.snbtn')[7])" style="cursor:pointer">
+      <div class="mc-name">BOH 4</div><div class="mc-role">Sides + Support Coverage</div>
+      <div class="mc-sections" id="mc-boh4"></div>
+    </div>
+  </div>
+
+  <div class="section-title">7-Day Station Rota</div>
+  <div class="ibox"><strong>All theory completed online before Day 1.</strong> Each day runs 10:00–22:00. Sign-off happens before anyone leaves. Debrief at 21:00 every evening. Day 7 is the full assessment against the S&P sign-off sheet — 80% required to pass.</div>
+
+  <div class="day-rota">
+    <div class="dr-row"><div class="dr-day">D1</div><div class="dr-body"><div class="dr-label">Foundation & First Service</div><div class="dr-detail">10-min verbal refresh · All on stations by 10:15 · Franchisees on prep + BOH shadow · FOH: till, drinks, menu</div></div></div>
+    <div class="dr-row"><div class="dr-day">D2</div><div class="dr-body"><div class="dr-label">Primary Stations Hands-On</div><div class="dr-detail">Trainer steps back · Franchisees rotate stations · Both get FOH time · Supervisor takes opening duties</div></div></div>
+    <div class="dr-row"><div class="dr-day">D3</div><div class="dr-body"><div class="dr-label">Speed, Consistency & Secondary Begins</div><div class="dr-detail">Secondary station introduced at 16:00 · Franchisees on remaining BOH areas + deeper FOH</div></div></div>
+    <div class="dr-row"><div class="dr-day">D4</div><div class="dr-body"><div class="dr-label">Secondary Active — 3-Hour Block</div><div class="dr-detail">Primary must now be independent · Franchisees fill coverage gaps · Supervisor leads closing procedures</div></div></div>
+    <div class="dr-row"><div class="dr-day">D5</div><div class="dr-body"><div class="dr-label">Ownership & Pressure</div><div class="dr-detail">Trainer silent at primary · 4-hour secondary block · Franchisees run areas solo for first time</div></div></div>
+    <div class="dr-row"><div class="dr-day">D6</div><div class="dr-body"><div class="dr-label">Close Every Gap</div><div class="dr-detail">Hardest day · Maximum pressure · Final remediation · All gaps closed before Day 7</div></div></div>
+    <div class="dr-row"><div class="dr-day">D7</div><div class="dr-body"><div class="dr-label">Full Operational Assessment</div><div class="dr-detail">No coaching during service · S&P sign-off sheet scoring · 80% minimum across all sections</div></div></div>
+  </div>
+
+  <div class="section-title">Station Coverage Map</div>
+  <div class="ibox amber"><strong>Every operational station must have at least 2 people who can cover it.</strong> Franchisees are the cross-cover across everything. The Supervisor covers Chargrill/Hotplate at BOH level and leads Opening/Closing at FOH level. Sides and Flavour Station can be run by one person in quieter periods.</div>
+  <div class="station-grid">
+    <div class="st-card"><div class="st-name">Chargrill</div><div class="st-days">Primary: BOH 2 + Supervisor<br>Secondary: BOH 3 + F1 + F2</div></div>
+    <div class="st-card"><div class="st-name">Burger Hotplate</div><div class="st-days">Primary: BOH 2 + Supervisor<br>Secondary: BOH 4 + F1 + F2</div></div>
+    <div class="st-card"><div class="st-name">Burger Assembly</div><div class="st-days">Primary: BOH 3<br>Secondary: BOH 2 + F1 + F2</div></div>
+    <div class="st-card"><div class="st-name">Flavour Station</div><div class="st-days">Primary: BOH 3<br>Secondary: BOH 4 + F1 + F2</div></div>
+    <div class="st-card"><div class="st-name">Sides</div><div class="st-days">Primary: BOH 4<br>Secondary: BOH 3 + F1 + F2<br>Quiet period: 1 person covers</div></div>
+    <div class="st-card"><div class="st-name">Prep</div><div class="st-days">Led by: Supervisor + F1 + F2<br>Supported by: All BOH</div></div>
+    <div class="st-card"><div class="st-name">FOH (Full)</div><div class="st-days">Primary: FOH Trainee<br>Supported: Supervisor (open/close)<br>Cross-trained: F1 + F2</div></div>
+  </div>
+</div>
+
+<!-- ═══════ FOH TRAINEE ═══════ -->
+<div class="staff-page" id="page-foh">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="role-badge foh">Front of House</span></div>
+    <div class="hero-name" contenteditable="true" spellcheck="false">FOH Trainee</div>
+    <div class="hero-desc">Full FOH track · 7 days · Milton Keynes store</div>
+    <div class="hero-stations"><span class="hs">POS / Till</span><span class="hs">Drinks</span><span class="hs">Desserts</span><span class="hs">Customer Service</span><span class="hs">Delivery Orders</span><span class="hs">Allergens</span><span class="hs">FOH Cleaning</span></div>
+  </div>
+
+  <div class="cta-row">
+    <button class="cta-btn" onclick="printPlan('page-foh')">🖨 Print This Plan</button>
+    <button class="cta-btn" onclick="resetPlan('page-foh')">↺ Reset Scores</button>
+  </div>
+
+  <div class="trainer-row"><div class="trainer-label">Trainer Name</div><input class="edit-field" placeholder="Enter trainer name…"></div>
+  <div class="trainer-row"><div class="trainer-label">Start Date</div><input class="edit-field" placeholder="DD / MM / YYYY"></div>
+  <div class="trainer-row"><div class="trainer-label">Notes</div><input class="edit-field" placeholder="Any notes about this trainee…"></div>
+
+  <div class="section-title">Day-by-Day Rota <span class="section-pill" style="background:var(--blue);color:#fff">FOH</span></div>
+  <div class="day-rota">
+    <div class="dr-row"><div class="dr-day">D1</div><div class="dr-body"><div class="dr-label">Till system, cash handling, drinks menu (all 5 drinks built)</div><div class="dr-detail">Menu knowledge, allergen procedure, phone orders, delivery order checks, 30-sec rule</div></div></div>
+    <div class="dr-row"><div class="dr-day">D2</div><div class="dr-body"><div class="dr-label">Desserts added — all 6 built with trainer. Full table journey simulated.</div><div class="dr-detail">Complaint handling intro, delivery orders solo, toilet checks, stock check, surface cleaning</div></div></div>
+    <div class="dr-row"><div class="dr-day">D3</div><div class="dr-body"><div class="dr-label">Full service solo — lunch and dinner. Trainer observes only.</div><div class="dr-detail">Upselling techniques, FOH environment setup, temperature checks for equipment</div></div></div>
+    <div class="dr-row"><div class="dr-day">D4</div><div class="dr-body"><div class="dr-label">Customer interaction assessment. Complaint handling simulation.</div><div class="dr-detail">Cash handling accuracy test, POS advanced functions, waste disposal procedure</div></div></div>
+    <div class="dr-row"><div class="dr-day">D5</div><div class="dr-body"><div class="dr-label">Open-to-close solo simulation. Trainer assesses without prompting.</div><div class="dr-detail">Full FOH responsibility — floor, till, drinks, desserts, delivery, complaints, cleaning</div></div></div>
+    <div class="dr-row"><div class="dr-day">D6</div><div class="dr-body"><div class="dr-label">Maximum pressure day. Full service solo under high volume.</div><div class="dr-detail">All criteria reviewed. Gaps targeted. Label check and stock check both completed independently.</div></div></div>
+    <div class="dr-row"><div class="dr-day">D7</div><div class="dr-body"><div class="dr-label">Full FOH Assessment — all 17 criteria scored 0–10</div><div class="dr-detail">Music/lights/display/temp set correctly · Allergen card visible · 80% minimum to pass</div></div></div>
+  </div>
+
+  <div class="section-title">FOH Assessment Criteria <span class="section-pill" style="background:var(--blue);color:#fff">0–10 each</span></div>
+  <div id="foh-criteria"></div>
+
+  <div class="section-title">Menu Quality — Drinks & Desserts <span class="section-pill" style="background:var(--blue);color:#fff">FOH items</span></div>
+  <div class="ibox blue"><strong>FOH trainee is assessed on all drinks and desserts.</strong> Each item scored 0–10 across Recipe/Procedure, Presentation, and Speed.</div>
+  <div id="foh-menu"></div>
+
+  <div class="summary-bar"><div class="summary-bar-title">Running Totals</div><div class="summary-sections" id="foh-summary"></div></div>
+</div>
+
+<!-- ═══════ FRANCHISEE 1 ═══════ -->
+<div class="staff-page" id="page-fra1">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="role-badge fra">Franchisee</span></div>
+    <div class="hero-name" contenteditable="true" spellcheck="false">Franchisee 1</div>
+    <div class="hero-desc">Full cross-training — every BOH station, prep, and FOH · 7 days · Milton Keynes store</div>
+    <div class="hero-stations"><span class="hs">Chargrill</span><span class="hs">Burger Hotplate</span><span class="hs">Burger Assembly</span><span class="hs">Flavour Station</span><span class="hs">Sides</span><span class="hs">Prep</span><span class="hs">FOH</span></div>
+  </div>
+  <div class="cta-row">
+    <button class="cta-btn" onclick="printPlan('page-fra1')">🖨 Print This Plan</button>
+    <button class="cta-btn" onclick="resetPlan('page-fra1')">↺ Reset Scores</button>
+  </div>
+  <div class="trainer-row"><div class="trainer-label">Trainer Name</div><input class="edit-field" placeholder="Enter trainer name…"></div>
+  <div class="trainer-row"><div class="trainer-label">Start Date</div><input class="edit-field" placeholder="DD / MM / YYYY"></div>
+  <div class="trainer-row"><div class="trainer-label">Notes</div><input class="edit-field" placeholder="Any notes about this trainee…"></div>
+
+  <div class="section-title">Station Coverage Tracker <span class="section-pill" style="background:var(--purple);color:#fff">All Areas</span></div>
+  <div class="ibox purple"><strong>Franchisees train fully across every area.</strong> By Day 7 they must be able to work any station, understand every standard, and be competent to coach their own team on it at Rotherham.</div>
+  <div class="station-grid">
+    <div class="st-card"><div class="st-name">Chargrill</div><div class="st-days">D1 shadow · D2 hands-on · D5 solo</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">Burger Hotplate</div><div class="st-days">D1 shadow · D3 hands-on · D6 solo</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">Burger Assembly</div><div class="st-days">D2 shadow · D4 hands-on</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">Flavour Station</div><div class="st-days">D2 shadow · D4 hands-on</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">Sides</div><div class="st-days">D3 hands-on · D5 solo period</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">Prep</div><div class="st-days">D1 + D2 prep team · D4 leads solo</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">FOH</div><div class="st-days">D1–D2 session · D3 full immersion · D5 solo</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+  </div>
+
+  <div class="section-title">All Assessment Sections <span class="section-pill" style="background:var(--purple);color:#fff">Full Programme</span></div>
+  <div id="fra1-criteria"></div>
+  <div class="summary-bar"><div class="summary-bar-title">Running Totals</div><div class="summary-sections" id="fra1-summary"></div></div>
+</div>
+
+<!-- ═══════ FRANCHISEE 2 ═══════ -->
+<div class="staff-page" id="page-fra2">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="role-badge fra">Franchisee</span></div>
+    <div class="hero-name" contenteditable="true" spellcheck="false">Franchisee 2</div>
+    <div class="hero-desc">Full cross-training — every BOH station, prep, and FOH · 7 days · Milton Keynes store</div>
+    <div class="hero-stations"><span class="hs">Chargrill</span><span class="hs">Burger Hotplate</span><span class="hs">Burger Assembly</span><span class="hs">Flavour Station</span><span class="hs">Sides</span><span class="hs">Prep</span><span class="hs">FOH</span></div>
+  </div>
+  <div class="cta-row">
+    <button class="cta-btn" onclick="printPlan('page-fra2')">🖨 Print This Plan</button>
+    <button class="cta-btn" onclick="resetPlan('page-fra2')">↺ Reset Scores</button>
+  </div>
+  <div class="trainer-row"><div class="trainer-label">Trainer Name</div><input class="edit-field" placeholder="Enter trainer name…"></div>
+  <div class="trainer-row"><div class="trainer-label">Start Date</div><input class="edit-field" placeholder="DD / MM / YYYY"></div>
+  <div class="trainer-row"><div class="trainer-label">Notes</div><input class="edit-field" placeholder="Any notes about this trainee…"></div>
+
+  <div class="section-title">Station Coverage Tracker <span class="section-pill" style="background:var(--purple);color:#fff">All Areas</span></div>
+  <div class="ibox purple"><strong>Same expectations as Franchisee 1.</strong> Rotation order differs so both franchisees learn every area at different times — they can compare notes and coach each other.</div>
+  <div class="station-grid">
+    <div class="st-card"><div class="st-name">Chargrill</div><div class="st-days">D1 shadow · D3 hands-on · D6 solo</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">Burger Hotplate</div><div class="st-days">D2 shadow · D4 hands-on · D5 solo</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">Burger Assembly</div><div class="st-days">D1 shadow · D3 hands-on</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">Flavour Station</div><div class="st-days">D3 shadow · D5 hands-on</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">Sides</div><div class="st-days">D2 hands-on · D4 solo period</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">Prep</div><div class="st-days">D1 + D3 prep team · D5 leads solo</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+    <div class="st-card"><div class="st-name">FOH</div><div class="st-days">D2 session · D4 full immersion · D6 solo</div><div class="st-lev"><button class="st-lev-btn obs" onclick="stLvl(this,'obs')">OBS</button><button class="st-lev-btn ast" onclick="stLvl(this,'ast')">AST</button><button class="st-lev-btn ind" onclick="stLvl(this,'ind')">IND</button></div></div>
+  </div>
+
+  <div class="section-title">All Assessment Sections <span class="section-pill" style="background:var(--purple);color:#fff">Full Programme</span></div>
+  <div id="fra2-criteria"></div>
+  <div class="summary-bar"><div class="summary-bar-title">Running Totals</div><div class="summary-sections" id="fra2-summary"></div></div>
+</div>
+
+<!-- ═══════ SUPERVISOR BOH ═══════ -->
+<div class="staff-page" id="page-sup">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="role-badge sup">Supervisor / BOH Lead</span></div>
+    <div class="hero-name" contenteditable="true" spellcheck="false">Supervisor BOH</div>
+    <div class="hero-desc">Primary: Chargrill + Hotplate · Secondary: All BOH · Plus: Opening & Closing FOH procedures · 7 days · Milton Keynes</div>
+    <div class="hero-stations"><span class="hs">Chargrill</span><span class="hs">Burger Hotplate</span><span class="hs">Opening Procedures</span><span class="hs">Closing Procedures</span><span class="hs">Food Safety Lead</span><span class="hs">Team Communication</span></div>
+  </div>
+  <div class="cta-row">
+    <button class="cta-btn" onclick="printPlan('page-sup')">🖨 Print This Plan</button>
+    <button class="cta-btn" onclick="resetPlan('page-sup')">↺ Reset Scores</button>
+  </div>
+  <div class="trainer-row"><div class="trainer-label">Trainer Name</div><input class="edit-field" placeholder="Enter trainer name…"></div>
+  <div class="trainer-row"><div class="trainer-label">Start Date</div><input class="edit-field" placeholder="DD / MM / YYYY"></div>
+  <div class="trainer-row"><div class="trainer-label">Notes</div><input class="edit-field" placeholder="Any notes about this trainee…"></div>
+
+  <div class="section-title">Day-by-Day Rota <span class="section-pill" style="background:var(--teal);color:#fff">Supervisor</span></div>
+  <div class="ibox teal"><strong>The Supervisor role sits between full BOH and management.</strong> They must reach 90% on Chargrill and Hotplate as primary stations, AND be competent to lead Opening and Closing procedures at a FOH/management level. This is the one BOH role with meaningful FOH accountability built in.</div>
+  <div class="day-rota">
+    <div class="dr-row"><div class="dr-day">D1</div><div class="dr-body"><div class="dr-label">Chargrill primary intro · Lead opening prep with trainer alongside</div><div class="dr-detail">Safety Culture morning checklist · Food safety leadership · Team communication role</div></div></div>
+    <div class="dr-row"><div class="dr-day">D2</div><div class="dr-body"><div class="dr-label">Chargrill + Hotplate · Leads the opening procedure solo for the first time</div><div class="dr-detail">Hotplate intro · Burger hotplate standards · Station management during service</div></div></div>
+    <div class="dr-row"><div class="dr-day">D3</div><div class="dr-body"><div class="dr-label">Primary stations independent · Secondary: Burger Assembly introduced</div><div class="dr-detail">Closing checklist walkthrough with trainer · FOH closing standards observed this evening</div></div></div>
+    <div class="dr-row"><div class="dr-day">D4</div><div class="dr-body"><div class="dr-label">Leads closing procedures for the first time · 3-hour secondary block</div><div class="dr-detail">Fryer filter · Grill clean · Fridge organisation · Equipment shutdown · Safety Culture closing checklist</div></div></div>
+    <div class="dr-row"><div class="dr-day">D5</div><div class="dr-body"><div class="dr-label">Full opening and closing ownership · BOH primary stations silent assessment</div><div class="dr-detail">Rush hour team communication assessed · KDS management · Supporting other stations</div></div></div>
+    <div class="dr-row"><div class="dr-day">D6</div><div class="dr-body"><div class="dr-label">Leads full operation — opening to close — with trainer observing only</div><div class="dr-detail">All BOH stations checked on their rounds · Final hygiene and safety sign-off leadership</div></div></div>
+    <div class="dr-row"><div class="dr-day">D7</div><div class="dr-body"><div class="dr-label">Full assessment — BOH primary + opening/closing procedures + food safety</div><div class="dr-detail">Assessed as both a station operator AND an operational leader. Both scores required to pass.</div></div></div>
+  </div>
+
+  <div class="section-title">Assessment Criteria <span class="section-pill" style="background:var(--teal);color:#fff">BOH + Opening/Closing</span></div>
+  <div id="sup-criteria"></div>
+  <div class="summary-bar"><div class="summary-bar-title">Running Totals</div><div class="summary-sections" id="sup-summary"></div></div>
+</div>
+
+<!-- ═══════ BOH 2 ═══════ -->
+<div class="staff-page" id="page-boh2">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="role-badge boh">BOH Trainee</span></div>
+    <div class="hero-name" contenteditable="true" spellcheck="false">BOH 2</div>
+    <div class="hero-desc">Primary: Chargrill + Burger Hotplate (90%) · Secondary: Burger Assembly (70%) · 7 days · Milton Keynes</div>
+    <div class="hero-stations"><span class="hs">Chargrill</span><span class="hs">Burger Hotplate</span><span class="hs">Burger Assembly (Secondary)</span></div>
+  </div>
+  <div class="cta-row">
+    <button class="cta-btn" onclick="printPlan('page-boh2')">🖨 Print This Plan</button>
+    <button class="cta-btn" onclick="resetPlan('page-boh2')">↺ Reset Scores</button>
+  </div>
+  <div class="trainer-row"><div class="trainer-label">Trainer Name</div><input class="edit-field" placeholder="Enter trainer name…"></div>
+  <div class="trainer-row"><div class="trainer-label">Start Date</div><input class="edit-field" placeholder="DD / MM / YYYY"></div>
+  <div class="trainer-row"><div class="trainer-label">Notes</div><input class="edit-field" placeholder="Any notes about this trainee…"></div>
+  <div class="section-title">Assessment Criteria <span class="section-pill" style="background:var(--pepper);color:#fff">BOH</span></div>
+  <div id="boh2-criteria"></div>
+  <div class="summary-bar"><div class="summary-bar-title">Running Totals</div><div class="summary-sections" id="boh2-summary"></div></div>
+</div>
+
+<!-- ═══════ BOH 3 ═══════ -->
+<div class="staff-page" id="page-boh3">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="role-badge boh">BOH Trainee</span></div>
+    <div class="hero-name" contenteditable="true" spellcheck="false">BOH 3</div>
+    <div class="hero-desc">Primary: Burger Assembly + Flavour Station (90%) · Secondary: Sides (70%) · 7 days · Milton Keynes</div>
+    <div class="hero-stations"><span class="hs">Burger Assembly</span><span class="hs">Flavour Station</span><span class="hs">Sides (Secondary)</span></div>
+  </div>
+  <div class="cta-row">
+    <button class="cta-btn" onclick="printPlan('page-boh3')">🖨 Print This Plan</button>
+    <button class="cta-btn" onclick="resetPlan('page-boh3')">↺ Reset Scores</button>
+  </div>
+  <div class="trainer-row"><div class="trainer-label">Trainer Name</div><input class="edit-field" placeholder="Enter trainer name…"></div>
+  <div class="trainer-row"><div class="trainer-label">Start Date</div><input class="edit-field" placeholder="DD / MM / YYYY"></div>
+  <div class="trainer-row"><div class="trainer-label">Notes</div><input class="edit-field" placeholder="Any notes about this trainee…"></div>
+  <div class="section-title">Assessment Criteria <span class="section-pill" style="background:var(--pepper);color:#fff">BOH</span></div>
+  <div id="boh3-criteria"></div>
+  <div class="summary-bar"><div class="summary-bar-title">Running Totals</div><div class="summary-sections" id="boh3-summary"></div></div>
+</div>
+
+<!-- ═══════ BOH 4 ═══════ -->
+<div class="staff-page" id="page-boh4">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="role-badge boh">BOH Trainee</span></div>
+    <div class="hero-name" contenteditable="true" spellcheck="false">BOH 4</div>
+    <div class="hero-desc">Primary: Sides (90%) · Secondary: Flavour Station (70%) · 7 days · Milton Keynes</div>
+    <div class="hero-stations"><span class="hs">Sides</span><span class="hs">Flavour Station (Secondary)</span><span class="hs">Quiet-period cover: Sides + Flavour</span></div>
+  </div>
+  <div class="cta-row">
+    <button class="cta-btn" onclick="printPlan('page-boh4')">🖨 Print This Plan</button>
+    <button class="cta-btn" onclick="resetPlan('page-boh4')">↺ Reset Scores</button>
+  </div>
+  <div class="trainer-row"><div class="trainer-label">Trainer Name</div><input class="edit-field" placeholder="Enter trainer name…"></div>
+  <div class="trainer-row"><div class="trainer-label">Start Date</div><input class="edit-field" placeholder="DD / MM / YYYY"></div>
+  <div class="trainer-row"><div class="trainer-label">Notes</div><input class="edit-field" placeholder="Any notes about this trainee…"></div>
+  <div class="section-title">Assessment Criteria <span class="section-pill" style="background:var(--pepper);color:#fff">BOH</span></div>
+  <div id="boh4-criteria"></div>
+  <div class="summary-bar"><div class="summary-bar-title">Running Totals</div><div class="summary-sections" id="boh4-summary"></div></div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+const SECTIONS = {
+  opening: {
+    label: 'Opening & Prep', max: 300, color: 'var(--amber)',
+    criteria: ['Team punctuality','Uniform compliance','Personal hygiene','Prep list reviewed','Prep completed correctly','Food labelling correct','Raw vs cooked storage','Equipment temperature correct','Hot holding temperature correct','All stations stocked before service','Safety Culture morning checklist completed','Stations organised','Prep area cleanliness','Tools & utensils ready','Communication during setup']
+  },
+  foodsafety: {
+    label: 'Food Safety', max: 300, color: 'var(--green)',
+    criteria: ['Handwashing frequency (20 min / after each task)','Correct handwashing technique','Glove usage','Cross contamination prevention','Separate raw/cooked utensils & tongs','Food temperature checks','Hot holding control','Cold holding (fridge / freezer)','Correct food labelling','FIFO rotation followed','Temperature probe / thermo gun usage','Surface sanitising / 2 stage cleaning','Allergen awareness','Waste disposal','Clean as you go']
+  },
+  kitchen: {
+    label: 'Kitchen Operations', max: 280, color: 'var(--pepper)',
+    criteria: ['Station setup knowledge','Recipe accuracy','Portion control consistency','Correct cooking times (timers in use)','Grill station standards','Breading station standards','Hotplate cooking','Fryer management & oil level','Burger station assembly','Station cleanliness & organised','Food quality check','Station communication','Speed of service','Food presentation consistency']
+  },
+  rush: {
+    label: 'Rush Hour Performance', max: 260, color: 'var(--blue)',
+    criteria: ['Handling high order volume','KDS / ticket management','Order coordination','Communication during rush','Maintaining quality under pressure','Maintaining speed','Problem solving','Supporting other stations','Queue management','Cleanliness during rush','Correct eating layout','Correct takeaway packing','Delivery order handling']
+  },
+  closing: {
+    label: 'Closing Procedures', max: 260, color: 'var(--teal)',
+    criteria: ['Stock awareness','Waste control','Food storage at closing','Leftover disposal rules','Equipment shutdown','Fryer filtering','Cleaning grills','Equipment cleaning & maintenance','Floor cleaning','Fridge organisation','Waste segregation & disposal compliance','Safety Culture closing checklist completed','Final hygiene check']
+  },
+  foh: {
+    label: 'FOH Assessment', max: 340, color: 'var(--blue)',
+    criteria: ['Menu knowledge','Allergen procedure','Stock check','Label check','Music / light / display / temperature','Temperature checks for equipment','Cash handling','POS system','Phone orders','Customer service','Delivery order checks','Complaint handling','Waste disposal','Surface cleaning','Toilet checks','30 sec rule','Allergen card displayed']
+  }
+};
+
+const DRINKS = ['Blue Tonic','Bora Bora','Cuddles on the Beach','Strawberry Pop','Iced Original'];
+const DESSERTS = ['Bruce Cake','Nutty Rocher','Bueno','Oreo Milky','Biscoff','Strawberry Cream'];
+const CHICKEN = ['Dynobites','Chilli Mayo','Salt & Pepper','BBQ','Korean','Algerian','Grilled Tenders','Grilled Wings','Sharing Platter','Mumbo Platter','Grilled Chicken Burger','Grilled Chicken Wrap','Wing Roulette','¼ Chicken','½ Chicken','Whole Chicken'];
+const BURGERS = ['Cheesy Classic Burger','Classic Smash Burger','Spice It Up Burger','Oklahoma','Big Smoke Burger','Big Daddy Burger','Meaty Beast Burger','Brisket Burger','Korean Bird Burger','Texan Firebird Burger','Miso Burger','Flying Dutchman','Not so Boring','We Pulled the Lamb','Truffle Burger'];
+const SIDES_MENU = ['Angus Loaded Fries','Brisket Loaded Fries','Korean Loaded Fries','Texan Loaded Fries','Loaded Rice Bowl','Spicy Rice','Chilli Cheese Balls','Fries','Peri Fries','Sweet Potato Fries','Corn on the Cob','Houseslaw','Halloumi Fries'];
+
+// Staff config: which sections and which menu items
+const STAFF_CONFIG = {
+  foh:  { sections: ['foh'], menu: [...DRINKS,...DESSERTS], menuLabel:'Drinks & Desserts' },
+  fra1: { sections: ['opening','foodsafety','kitchen','rush','closing','foh'], menu: [...CHICKEN,...BURGERS,...SIDES_MENU,...DRINKS,...DESSERTS], menuLabel:'Full Menu' },
+  fra2: { sections: ['opening','foodsafety','kitchen','rush','closing','foh'], menu: [...CHICKEN,...BURGERS,...SIDES_MENU,...DRINKS,...DESSERTS], menuLabel:'Full Menu' },
+  sup:  { sections: ['opening','foodsafety','kitchen','rush','closing','foh'], menu: [...CHICKEN,...BURGERS], menuLabel:'Core BOH Menu' },
+  boh2: { sections: ['opening','foodsafety','kitchen','rush','closing'], menu: [...CHICKEN,...BURGERS], menuLabel:'Grill & Hotplate Menu' },
+  boh3: { sections: ['opening','foodsafety','kitchen','rush','closing'], menu: [...BURGERS,...SIDES_MENU], menuLabel:'Assembly & Flavour Menu' },
+  boh4: { sections: ['opening','foodsafety','kitchen','rush','closing'], menu: [...SIDES_MENU], menuLabel:'Sides Menu' },
+};
+
+// Score storage
+const scores = {};
+
+function key(staffId, section, idx) { return `${staffId}|${section}|${idx}`; }
+function getScore(k) { return scores[k] || 0; }
+function setScore(k, v) { scores[k] = Math.max(0, Math.min(10, v)); }
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function buildCriteria(staffId, containerId, summaryId) {
+  const cfg = STAFF_CONFIG[staffId];
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = '';
+
+  cfg.sections.forEach(secKey => {
+    const sec = SECTIONS[secKey];
+    const blockId = `cb-${staffId}-${secKey}`;
+    const block = document.createElement('div');
+    block.className = 'criteria-block';
+    block.id = blockId;
+
+    block.innerHTML = `
+      <div class="cb-header" onclick="togCb('${blockId}')">
+        <div class="cb-header-left">
+          <div class="cb-dot" style="background:${sec.color}"></div>
+          <div class="cb-title">${sec.label}</div>
+        </div>
+        <div class="cb-score" id="score-${staffId}-${secKey}">0 / ${sec.max}</div>
+        <div class="cb-chev">▼</div>
+      </div>
+      <div class="cb-body">
+        <ul class="cr-list" id="crlist-${staffId}-${secKey}"></ul>
+      </div>`;
+    container.appendChild(block);
+
+    const list = document.getElementById(`crlist-${staffId}-${secKey}`);
+    sec.criteria.forEach((crit, idx) => {
+      const k = key(staffId, secKey, idx);
+      const li = document.createElement('li');
+      li.className = 'cr-item';
+      li.innerHTML = `
+        <div class="cr-top">
+          <div class="cr-name">${crit}</div>
+          <div class="cr-score-wrap">
+            <button class="cr-score-btn" onclick="adj('${k}','${staffId}','${secKey}',-1)">−</button>
+            <div class="cr-score-display" id="disp-${k}" onclick="promptScore('${k}','${staffId}','${secKey}')">0</div>
+            <button class="cr-score-btn" onclick="adj('${k}','${staffId}','${secKey}',1)">+</button>
+          </div>
+        </div>
+        <div class="cr-bar-outer"><div class="cr-bar-inner" id="bar-${k}" style="width:0%"></div></div>
+        <div class="signoff-row">
+          <button class="sof-btn obs" onclick="sofBtn(this)">Observed</button>
+          <button class="sof-btn ast" onclick="sofBtn(this)">Assisted</button>
+          <button class="sof-btn ind" onclick="sofBtn(this)">Independent</button>
+        </div>
+        <input class="cr-note" placeholder="Trainer notes…" oninput="updateNotes()" />`;
+      list.appendChild(li);
+    });
+  });
+
+  // Menu quality section
+  if (cfg.menu && cfg.menu.length) {
+    const mSec = document.createElement('div');
+    mSec.innerHTML = `<div class="section-title" style="margin-top:18px">Menu Quality Assessment <span class="section-pill" style="background:var(--pepper);color:#fff">${cfg.menuLabel}</span></div>`;
+    container.appendChild(mSec);
+    const mGrid = document.createElement('div');
+    mGrid.className = 'mq-grid';
+    cfg.menu.forEach((item, idx) => {
+      const k = key(staffId, 'menu', idx);
+      const d = document.createElement('div');
+      d.className = 'mq-item';
+      d.innerHTML = `<div class="mq-name">${item}</div>
+        <div class="mq-score-wrap">
+          <button class="mq-btn" onclick="mqAdj('${k}','${staffId}',-1)">−</button>
+          <div class="mq-val" id="mq-${k}">0</div>
+          <button class="mq-btn" onclick="mqAdj('${k}','${staffId}',1)">+</button>
+        </div>`;
+      mGrid.appendChild(d);
+    });
+    container.appendChild(mGrid);
+  }
+
+  buildSummary(staffId, summaryId);
+}
+
+function buildSummary(staffId, summaryId) {
+  const container = document.getElementById(summaryId);
+  if (!container) return;
+  container.innerHTML = '';
+  const cfg = STAFF_CONFIG[staffId];
+  cfg.sections.forEach(secKey => {
+    const sec = SECTIONS[secKey];
+    const d = document.createElement('div');
+    d.className = 'sum-sec';
+    d.innerHTML = `<div class="sum-sec-name">${sec.label}</div>
+      <div class="sum-sec-score" id="sumval-${staffId}-${secKey}">0</div>
+      <div class="sum-sec-bar"><div class="sum-sec-bar-fill" id="sumbar-${staffId}-${secKey}" style="width:0%"></div></div>`;
+    container.appendChild(d);
+  });
+}
+
+function refreshSection(staffId, secKey) {
+  const sec = SECTIONS[secKey];
+  let total = 0;
+  sec.criteria.forEach((_, idx) => { total += getScore(key(staffId, secKey, idx)); });
+  const pct = Math.round((total / sec.max) * 100);
+  const el = document.getElementById(`score-${staffId}-${secKey}`);
+  if (el) el.textContent = `${total} / ${sec.max}`;
+  const sv = document.getElementById(`sumval-${staffId}-${secKey}`);
+  if (sv) sv.textContent = total;
+  const sb = document.getElementById(`sumbar-${staffId}-${secKey}`);
+  if (sb) { sb.style.width = pct + '%'; sb.style.background = pct >= 80 ? 'var(--green)' : pct >= 50 ? 'var(--amber)' : 'var(--pepper)'; }
+  refreshMasterCard(staffId);
+  updateGlobalProg();
+}
+
+function adj(k, staffId, secKey, delta) {
+  setScore(k, getScore(k) + delta);
+  const disp = document.getElementById(`disp-${k}`);
+  if (disp) disp.textContent = getScore(k);
+  const bar = document.getElementById(`bar-${k}`);
+  if (bar) { const pct = getScore(k) * 10; bar.style.width = pct + '%'; bar.style.background = pct >= 80 ? 'var(--green)' : pct >= 50 ? 'var(--amber)' : 'var(--pepper)'; }
+  refreshSection(staffId, secKey);
+}
+
+function promptScore(k, staffId, secKey) {
+  const v = parseInt(prompt('Enter score (0–10):'));
+  if (!isNaN(v)) { setScore(k, v); adj(k, staffId, secKey, 0); }
+}
+
+function mqAdj(k, staffId, delta) {
+  setScore(k, getScore(k) + delta);
+  const el = document.getElementById(`mq-${k}`);
+  if (el) el.textContent = getScore(k);
+  updateGlobalProg();
+}
+
+function sofBtn(btn) {
+  const row = btn.parentElement;
+  const cls = btn.classList[1];
+  row.querySelectorAll('.sof-btn').forEach(b => { if (b.classList[1] === cls) b.classList.toggle('on'); else b.classList.remove('on'); });
+}
+
+function stLvl(btn, cls) {
+  const card = btn.closest('.st-card');
+  card.querySelectorAll('.st-lev-btn').forEach(b => { if (b.classList[1] === cls) b.classList.toggle('on'); else b.classList.remove('on'); });
+}
+
+function togCb(id) { document.getElementById(id).classList.toggle('open'); }
+
+function updateNotes() {}
+function updateGlobalProg() {
+  let total = 0, scored = 0;
+  Object.keys(STAFF_CONFIG).forEach(sid => {
+    STAFF_CONFIG[sid].sections.forEach(secKey => {
+      const sec = SECTIONS[secKey];
+      sec.criteria.forEach((_, idx) => { total += 10; scored += getScore(key(sid, secKey, idx)); });
+    });
+    (STAFF_CONFIG[sid].menu || []).forEach((_, idx) => { total += 10; scored += getScore(key(sid, 'menu', idx)); });
+  });
+  const pct = total > 0 ? Math.round((scored / total) * 100) : 0;
+  const el = document.getElementById('globalProg');
+  if (el) el.textContent = pct + '% scored';
+}
+
+function refreshMasterCard(staffId) {
+  const container = document.getElementById(`mc-${staffId}`);
+  if (!container) return;
+  const cfg = STAFF_CONFIG[staffId];
+  container.innerHTML = '';
+  cfg.sections.slice(0, 4).forEach(secKey => {
+    const sec = SECTIONS[secKey];
+    let total = 0;
+    sec.criteria.forEach((_, idx) => total += getScore(key(staffId, secKey, idx)));
+    const pct = Math.round((total / sec.max) * 100);
+    const d = document.createElement('div');
+    d.className = 'mc-sec';
+    d.innerHTML = `<div class="mc-sec-name">${sec.label.split(' ')[0]}</div>
+      <div class="mc-sec-bar"><div class="mc-sec-fill" style="width:${pct}%;background:${pct>=80?'var(--green)':pct>=50?'var(--amber)':'var(--pepper)'}"></div></div>
+      <div class="mc-sec-val">${total}</div>`;
+    container.appendChild(d);
+  });
+}
+
+// ─── NAV ──────────────────────────────────────────────────────────────────────
+function showStaff(id, btn) {
+  document.querySelectorAll('.staff-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.snbtn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── UTILS ────────────────────────────────────────────────────────────────────
+function printPlan(pageId) {
+  const page = document.getElementById(pageId);
+  page.querySelectorAll('.criteria-block').forEach(b => b.classList.add('open'));
+  window.print();
+}
+
+function resetPlan(pageId) {
+  if (!confirm('Reset all scores on this plan?')) return;
+  const page = document.getElementById(pageId);
+  page.querySelectorAll('.cr-score-display').forEach(el => { el.textContent = '0'; });
+  page.querySelectorAll('.cr-bar-inner,.sum-sec-bar-fill,.mc-sec-fill').forEach(el => { el.style.width = '0%'; });
+  page.querySelectorAll('.mq-val').forEach(el => { el.textContent = '0'; });
+  page.querySelectorAll('.sof-btn,.st-lev-btn').forEach(b => b.classList.remove('on'));
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+buildCriteria('foh',  'foh-criteria',  'foh-summary');
+buildCriteria('fra1', 'fra1-criteria', 'fra1-summary');
+buildCriteria('fra2', 'fra2-criteria', 'fra2-summary');
+buildCriteria('sup',  'sup-criteria',  'sup-summary');
+buildCriteria('boh2', 'boh2-criteria', 'boh2-summary');
+buildCriteria('boh3', 'boh3-criteria', 'boh3-summary');
+buildCriteria('boh4', 'boh4-criteria', 'boh4-summary');
+
+// Open first section on each plan by default
+['foh','fra1','fra2','sup','boh2','boh3','boh4'].forEach(sid => {
+  const cfg = STAFF_CONFIG[sid];
+  const firstSec = cfg.sections[0];
+  const el = document.getElementById(`cb-${sid}-${firstSec}`);
+  if (el) el.classList.add('open');
+});
+
+updateGlobalProg();
+</script>
+</body>
+</html>
